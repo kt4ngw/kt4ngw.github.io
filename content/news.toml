@@ -1,4 +1,8 @@
 [[news]]
+date = "2026-12"
+content = "One paper has been accepted by <span class='text-highlight font-medium'>IEEE INFOCOM 2027</span>."
+
+[[news]]
 date = "2026-10"
 content = "Our paper **HFL-M3** has been accepted by <span class='text-highlight font-medium'>IEEE TMC</span>."
 
