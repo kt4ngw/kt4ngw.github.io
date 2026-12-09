@@ -1,5 +1,5 @@
 {
-  "visitors": 119,
+  "visitors": 125,
   "countries": [
     {
       "name": "United States",
@@ -7,11 +7,11 @@
     },
     {
       "name": "Australia",
-      "value": 30
+      "value": 31
     },
     {
       "name": "Singapore",
-      "value": 26
+      "value": 29
     },
     {
       "name": "China",
@@ -22,7 +22,15 @@
       "value": 2
     },
     {
+      "name": "Argentina",
+      "value": 1
+    },
+    {
       "name": "Bangladesh",
+      "value": 1
+    },
+    {
+      "name": "Brazil",
       "value": 1
     },
     {
@@ -46,6 +54,10 @@
       "value": 1
     },
     {
+      "name": "Morocco",
+      "value": 1
+    },
+    {
       "name": "South Africa",
       "value": 1
     },
@@ -56,5 +68,5 @@
   ],
   "startDate": "2020-10-14",
   "endDate": "today",
-  "updatedAt": "2026-12-04T20:51:28.355Z"
+  "updatedAt": "2026-12-09T11:22:26.974Z"
 }
