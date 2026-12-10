@@ -8,6 +8,7 @@ export interface PublicationPageConfig extends BasePageConfig {
     type: 'publication';
     source: string;
     scholarUrl?: string;
+    acknowledgement?: string;
 }
 
 export interface TextPageConfig extends BasePageConfig {

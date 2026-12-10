@@ -179,6 +179,11 @@ export default function PublicationsList({ config, publications }: PublicationsL
                 </div>
             </div>
 
+            {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
+            {config.acknowledgement && (
+                <p className="mb-2 text-sm italic text-neutral-500">{config.acknowledgement}</p>
+            )}
+
             <div className="mb-6 space-y-3">
                 <div className="relative">
                     <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
