@@ -1,5 +1,5 @@
 {
-  "visitors": 127,
+  "visitors": 130,
   "countries": [
     {
       "name": "United States",
@@ -11,11 +11,11 @@
     },
     {
       "name": "Singapore",
-      "value": 30
+      "value": 31
     },
     {
       "name": "China",
-      "value": 7
+      "value": 8
     },
     {
       "name": "Germany",
@@ -46,6 +46,10 @@
       "value": 1
     },
     {
+      "name": "Ireland",
+      "value": 1
+    },
+    {
       "name": "Japan",
       "value": 1
     },
@@ -72,5 +76,5 @@
   ],
   "startDate": "2020-10-14",
   "endDate": "today",
-  "updatedAt": "2026-12-10T03:01:29.493Z"
+  "updatedAt": "2026-12-11T15:06:30.578Z"
 }
