@@ -181,7 +181,7 @@ export default function PublicationsList({ config, publications }: PublicationsL
 
             {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
             {config.acknowledgement && (
-                <p className="mb-2 text-sm italic text-neutral-500">{config.acknowledgement}</p>
+                <p className="mb-2 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
             )}
 
             <div className="mb-6 space-y-3">
