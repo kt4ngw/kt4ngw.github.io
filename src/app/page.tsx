@@ -33,6 +33,9 @@ function renderSection(section: SectionConfig) {
         />
       );
     case 'publications': {
+      // limit = 0 hides the whole section; a missing limit falls back to 5.
+      const limit = section.limit ?? 5;
+      if (limit <= 0) return null;
       const publications = parseBibTeX(getBibtexContent('publications.bib'));
       const shown = section.filter === 'selected'
         ? publications.filter(p => p.selected)
@@ -40,7 +43,7 @@ function renderSection(section: SectionConfig) {
       return (
         <SelectedPublications
           key={section.id}
-          publications={shown.slice(0, section.limit || 5)}
+          publications={shown.slice(0, limit)}
           title={section.title}
         />
       );

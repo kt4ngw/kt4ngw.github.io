@@ -25,7 +25,7 @@ id = "featured_publications"
 type = "publications"
 title = "Selected Publications"
 filter = "selected"
-limit = 2
+limit = 0  # 0 hides this section; set it to 2 to show it again
 
 [[sections]]
 id = "services"
