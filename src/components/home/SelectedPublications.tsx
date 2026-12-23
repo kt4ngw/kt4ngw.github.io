@@ -8,14 +8,15 @@ import { venueMap, venueShort } from '@/lib/venueMap';
 interface SelectedPublicationsProps {
     publications: Publication[];
     title?: string;
+    figures?: boolean;
 }
 
 // Same pill buttons as the Publications page.
 const pillClass =
     'inline-flex items-center gap-1 rounded-full border border-neutral-200 px-2.5 py-0.5 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5';
 
-// Entries use the Publications page's citation style, with the paper figure on the left.
-export default function SelectedPublications({ publications, title = 'Selected Publications' }: SelectedPublicationsProps) {
+// Entries use the Publications page's citation style, with the paper figure on the left unless `figures` is false.
+export default function SelectedPublications({ publications, title = 'Selected Publications', figures = true }: SelectedPublicationsProps) {
     return (
         <section className="card fade-in-up" style={{ animationDelay: '0.4s' }}>
             <div className="mb-4 flex items-baseline justify-between border-b border-neutral-200 pb-2">
@@ -40,9 +41,9 @@ export default function SelectedPublications({ publications, title = 'Selected P
                         <li
                             key={pub.id}
                             style={{ animationDuration: '0.4s', animationDelay: `${0.1 * index}s` }}
-                            className={cn('fade-in-up', pub.preview && 'sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4')}
+                            className={cn('fade-in-up', figures && pub.preview && 'sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4')}
                         >
-                            {pub.preview && (
+                            {figures && pub.preview && (
                                 <div className="relative mb-3 aspect-[16/9] overflow-hidden rounded-md border border-neutral-200 bg-white sm:mb-0">
                                     <Image
                                         src={`/papers/${pub.preview}`}

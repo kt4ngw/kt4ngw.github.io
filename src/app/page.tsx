@@ -15,6 +15,7 @@ interface SectionConfig {
   source?: string;
   filter?: string;
   limit?: number;
+  figures?: boolean;
 }
 
 interface AboutConfig {
@@ -44,6 +45,7 @@ function renderSection(section: SectionConfig) {
         <SelectedPublications
           key={section.id}
           publications={shown.slice(0, limit)}
+          figures={section.figures}
           title={section.title}
         />
       );
