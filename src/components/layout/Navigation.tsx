@@ -14,11 +14,10 @@ import { SiteConfig } from '@/lib/config';
 interface NavigationProps {
   items: SiteConfig['navigation'];
   siteTitle: string;
-  nativeName?: string;
   logo: string;
 }
 
-export default function Navigation({ items, siteTitle, nativeName, logo }: NavigationProps) {
+export default function Navigation({ items, siteTitle, logo }: NavigationProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
@@ -52,12 +51,8 @@ export default function Navigation({ items, siteTitle, nativeName, logo }: Navig
                   className="flex items-center gap-2.5 font-heading text-lg lg:text-xl font-semibold text-primary hover:text-accent transition-colors duration-200"
                 >
                   <Image src={logo} alt="" width={32} height={32} className="h-7 w-7 lg:h-8 lg:w-8" />
-                  {siteTitle}
-                  {nativeName && (
-                    <span lang="zh-CN" className="font-kai text-base lg:text-lg font-normal text-neutral-500">
-                      {nativeName}
-                    </span>
-                  )}
+                  {/* Nudged down so the capitals line up with the middle of the logo. */}
+                  <span className="translate-y-0.5">{siteTitle}</span>
                 </Link>
 
                 {/* Desktop Navigation */}

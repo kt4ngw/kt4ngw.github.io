@@ -120,7 +120,6 @@ export default function RootLayout({
           <Navigation
             items={config.navigation}
             siteTitle={config.site.title}
-            nativeName={config.author.native_name}
             logo={config.site.favicon}
           />
           <main id="main-content" className="min-h-screen pt-16 lg:pt-20">
