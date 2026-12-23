@@ -11,7 +11,7 @@ interface SelectedPublicationsProps {
     figures?: boolean;
 }
 
-// Same pill buttons as the Publications page.
+// Outlined pill buttons for the paper links.
 const pillClass =
     'inline-flex items-center gap-1 rounded-full border border-neutral-200 px-2.5 py-0.5 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5';
 

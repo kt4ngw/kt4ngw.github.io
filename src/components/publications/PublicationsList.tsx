@@ -15,7 +15,7 @@ interface PublicationsListProps {
     config: PublicationPageConfig;
     publications: Publication[];
 }
-import { venueMap } from '@/lib/venueMap';
+import { venueMap, venueShort } from '@/lib/venueMap';
 
 
 interface FilterOption<T> {
@@ -83,14 +83,12 @@ function citationDetails(pub: Publication) {
     return parts.join(', ');
 }
 
-// Link and toggle buttons under each entry; `active` marks an open Abstract/BibTeX panel.
-function pillClass(active: boolean) {
-    return cn(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
-        active
-            ? 'border-accent bg-accent/10 text-accent-dark'
-            : 'border-neutral-200 text-accent hover:border-accent hover:bg-accent/5'
-    );
+// Search and filters only earn their space on a long list.
+const FILTER_MIN = 15;
+
+// Small links under each citation, icon and text without a border; `active` marks an open Abstract/BibTeX panel.
+function linkClass(active = false) {
+    return cn('inline-flex items-center gap-1 text-accent underline-offset-2 hover:underline', active && 'underline');
 }
 
 export default function PublicationsList({ config, publications }: PublicationsListProps) {
@@ -181,49 +179,51 @@ export default function PublicationsList({ config, publications }: PublicationsL
 
             {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
             {config.acknowledgement && (
-                <p className="mb-2 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
+                <p className="mb-6 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
             )}
 
-            <div className="mb-6 space-y-3">
-                <div className="relative">
-                    <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-                    <input
-                        type="text"
-                        placeholder="Search by title, author, or venue"
-                        aria-label="Search publications"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
-                    />
-                </div>
+            {publications.length >= FILTER_MIN && (
+                <div className="mb-6 space-y-3">
+                    <div className="relative">
+                        <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                        <input
+                            type="text"
+                            placeholder="Search by title, author, or venue"
+                            aria-label="Search publications"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
+                        />
+                    </div>
 
-                <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
-                    <FilterGroup
-                        label="Type"
-                        value={selectedType}
-                        onChange={setSelectedType}
-                        options={[
-                            { value: 'all', label: 'All' },
-                            ...types.map((type) => ({
-                                value: type,
-                                label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
-                            })),
-                        ]}
-                    />
-                    <FilterGroup
-                        label="Year"
-                        value={selectedYear}
-                        onChange={setSelectedYear}
-                        options={[
-                            { value: 'all', label: 'All' },
-                            ...years.map((year) => ({ value: year, label: String(year) })),
-                        ]}
-                    />
-                    <span className="ml-auto text-xs tabular-nums text-neutral-500">
-                        {filteredPublications.length} of {publications.length}
-                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
+                        <FilterGroup
+                            label="Type"
+                            value={selectedType}
+                            onChange={setSelectedType}
+                            options={[
+                                { value: 'all', label: 'All' },
+                                ...types.map((type) => ({
+                                    value: type,
+                                    label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
+                                })),
+                            ]}
+                        />
+                        <FilterGroup
+                            label="Year"
+                            value={selectedYear}
+                            onChange={setSelectedYear}
+                            options={[
+                                { value: 'all', label: 'All' },
+                                ...years.map((year) => ({ value: year, label: String(year) })),
+                            ]}
+                        />
+                        <span className="ml-auto text-xs tabular-nums text-neutral-500">
+                            {filteredPublications.length} of {publications.length}
+                        </span>
+                    </div>
                 </div>
-            </div>
+            )}
 
             {filteredPublications.length === 0 ? (
                 <div className="card py-12 text-center text-neutral-500">
@@ -238,27 +238,27 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                 <span className="text-xs tabular-nums text-neutral-500">{group.items.length}</span>
                             </div>
 
-                            <ol className="space-y-5">
+                            <ol className="space-y-4">
                                 {group.items.map((pub) => {
                                     const rawVenue = pub.journal || pub.conference || '';
                                     const displayVenue = venueMap[rawVenue] || rawVenue;
+                                    // Same amber badge as the homepage ("TMC 2026").
+                                    const badge = venueShort[rawVenue] ? `${venueShort[rawVenue]} ${pub.year}` : '';
                                     const abstractOpen = expandedAbstractId === pub.id;
                                     const bibtexOpen = expandedBibtexId === pub.id;
 
                                     return (
                                         <li key={pub.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 sm:gap-x-3">
-                                            <span className="pt-0.5 text-sm font-medium tabular-nums text-neutral-500">
+                                            <span className="text-[0.95rem] leading-relaxed tabular-nums text-neutral-500">
                                                 [{labels.get(pub.id)}]
                                             </span>
 
                                             <div>
-                                                {/* Same layout as the homepage list: title, authors, then venue and details. */}
-                                                <h3 className="text-[0.95rem] font-medium leading-relaxed text-primary">
-                                                    {pub.title}
-                                                </h3>
-                                                <p className="text-[0.95rem] leading-relaxed text-neutral-600">
+                                                {/* One IEEE-style citation paragraph per paper, with a venue badge and small links on the line below. */}
+                                                <p className="text-pretty text-[0.95rem] leading-relaxed text-neutral-600">
                                                     {pub.authors.map((author, idx) => (
                                                         <span key={idx}>
+                                                            {idx > 0 && idx === pub.authors.length - 1 && 'and '}
                                                             <span className={author.isHighlighted ? 'font-semibold text-self' : ''}>
                                                                 {author.name}
                                                             </span>
@@ -268,51 +268,52 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                                                     {author.isCorresponding && '*'}
                                                                 </sup>
                                                             )}
-                                                            {idx < pub.authors.length - 1 && ', '}
+                                                            {', '}
                                                         </span>
                                                     ))}
-                                                </p>
-                                                <p className="text-[0.95rem] leading-relaxed text-neutral-600">
-                                                    {displayVenue && <><span className="italic">{displayVenue}</span>, </>}
+                                                    <span className="text-primary">“{pub.title},”</span>{' '}
+                                                    {displayVenue && <><span className="italic">{displayVenue}</span>{', '}</>}
                                                     {citationDetails(pub)}.
                                                 </p>
 
-                                                <div className="mt-2 flex flex-wrap gap-2">
-                                                    {pub.url && (
-                                                        <a href={pub.url} target="_blank" rel="noopener noreferrer" className={pillClass(false)}>
-                                                            <FileText className="h-3.5 w-3.5" aria-hidden="true" /> Paper
-                                                        </a>
+                                                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                                                    {badge && (
+                                                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-highlight/10 px-2.5 py-0.5 text-xs font-semibold text-highlight">
+                                                            {badge}
+                                                        </span>
                                                     )}
-                                                    {pub.doi && (
-                                                        <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className={pillClass(false)}>
-                                                            DOI
-                                                        </a>
-                                                    )}
-                                                    {pub.code && (
-                                                        <a href={pub.code} target="_blank" rel="noopener noreferrer" className={pillClass(false)}>
-                                                            <Code className="h-3.5 w-3.5" aria-hidden="true" /> Code
-                                                        </a>
-                                                    )}
-                                                    {pub.abstract && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setExpandedAbstractId(abstractOpen ? null : pub.id)}
-                                                            aria-expanded={abstractOpen}
-                                                            className={pillClass(abstractOpen)}
-                                                        >
-                                                            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> Abstract
-                                                        </button>
-                                                    )}
-                                                    {pub.bibtex && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setExpandedBibtexId(bibtexOpen ? null : pub.id)}
-                                                            aria-expanded={bibtexOpen}
-                                                            className={pillClass(bibtexOpen)}
-                                                        >
-                                                            <Quote className="h-3.5 w-3.5" aria-hidden="true" /> BibTeX
-                                                        </button>
-                                                    )}
+                                                    {/* Grouped so that on a phone the links wrap together under the badge. */}
+                                                    <div className="flex flex-wrap gap-x-4 text-[0.8125rem]">
+                                                        {pub.url && (
+                                                            <a href={pub.url} target="_blank" rel="noopener noreferrer" className={linkClass()}><FileText className="h-3 w-3" aria-hidden="true" />Paper</a>
+                                                        )}
+                                                        {pub.doi && (
+                                                            <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className={linkClass()}>DOI</a>
+                                                        )}
+                                                        {pub.code && (
+                                                            <a href={pub.code} target="_blank" rel="noopener noreferrer" className={linkClass()}><Code className="h-3 w-3" aria-hidden="true" />Code</a>
+                                                        )}
+                                                        {pub.abstract && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setExpandedAbstractId(abstractOpen ? null : pub.id)}
+                                                                aria-expanded={abstractOpen}
+                                                                className={linkClass(abstractOpen)}
+                                                            >
+                                                                <BookOpen className="h-3 w-3" aria-hidden="true" />Abstract
+                                                            </button>
+                                                        )}
+                                                        {pub.bibtex && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setExpandedBibtexId(bibtexOpen ? null : pub.id)}
+                                                                aria-expanded={bibtexOpen}
+                                                                className={linkClass(bibtexOpen)}
+                                                            >
+                                                                <Quote className="h-3 w-3" aria-hidden="true" />BibTeX
+                                                            </button>
+                                                        )}
+                                                    </div>
                                                 </div>
 
                                                 <AnimatePresence>
@@ -339,7 +340,7 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                                             className="mt-3 overflow-hidden"
                                                         >
                                                             <div className="relative rounded-md border border-neutral-200 bg-neutral-50 p-4">
-                                                                <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs text-neutral-600">
+                                                                <pre className="overflow-x-auto whitespace-pre-wrap pr-10 font-mono text-xs text-neutral-600">
                                                                     {pub.bibtex}
                                                                 </pre>
                                                                 <button
