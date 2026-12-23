@@ -71,9 +71,6 @@ function groupInfo(type: string) {
     };
 }
 
-// Search and filters only earn their space on a long list.
-const FILTER_MIN = 15;
-
 // Small links under each citation, icon and text without a border; `active` marks an open Abstract/BibTeX panel.
 function linkClass(active = false) {
     return cn('inline-flex items-center gap-1 text-accent underline-offset-2 hover:underline', active && 'underline');
@@ -167,51 +164,49 @@ export default function PublicationsList({ config, publications }: PublicationsL
 
             {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
             {config.acknowledgement && (
-                <p className="mb-6 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
+                <p className="mb-2 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
             )}
 
-            {publications.length >= FILTER_MIN && (
-                <div className="mb-6 space-y-3">
-                    <div className="relative">
-                        <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-                        <input
-                            type="text"
-                            placeholder="Search by title, author, or venue"
-                            aria-label="Search publications"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
-                        />
-                    </div>
-
-                    <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
-                        <FilterGroup
-                            label="Type"
-                            value={selectedType}
-                            onChange={setSelectedType}
-                            options={[
-                                { value: 'all', label: 'All' },
-                                ...types.map((type) => ({
-                                    value: type,
-                                    label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
-                                })),
-                            ]}
-                        />
-                        <FilterGroup
-                            label="Year"
-                            value={selectedYear}
-                            onChange={setSelectedYear}
-                            options={[
-                                { value: 'all', label: 'All' },
-                                ...years.map((year) => ({ value: year, label: String(year) })),
-                            ]}
-                        />
-                        <span className="ml-auto text-xs tabular-nums text-neutral-500">
-                            {filteredPublications.length} of {publications.length}
-                        </span>
-                    </div>
+            <div className="mb-6 space-y-3">
+                <div className="relative">
+                    <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                    <input
+                        type="text"
+                        placeholder="Search by title, author, or venue"
+                        aria-label="Search publications"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
+                    />
                 </div>
-            )}
+
+                <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
+                    <FilterGroup
+                        label="Type"
+                        value={selectedType}
+                        onChange={setSelectedType}
+                        options={[
+                            { value: 'all', label: 'All' },
+                            ...types.map((type) => ({
+                                value: type,
+                                label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
+                            })),
+                        ]}
+                    />
+                    <FilterGroup
+                        label="Year"
+                        value={selectedYear}
+                        onChange={setSelectedYear}
+                        options={[
+                            { value: 'all', label: 'All' },
+                            ...years.map((year) => ({ value: year, label: String(year) })),
+                        ]}
+                    />
+                    <span className="ml-auto text-xs tabular-nums text-neutral-500">
+                        {filteredPublications.length} of {publications.length}
+                    </span>
+                </div>
+            </div>
 
             {filteredPublications.length === 0 ? (
                 <div className="card py-12 text-center text-neutral-500">
