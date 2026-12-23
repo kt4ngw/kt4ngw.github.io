@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
@@ -7,6 +8,13 @@ import { getConfig } from "@/lib/config";
 import { getLastUpdated } from "@/lib/lastUpdated";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
+// Newsreader SemiBold (SIL Open Font License), served from this site rather than Google.
+const newsreader = localFont({
+  src: "./fonts/newsreader-latin-600.woff2",
+  weight: "600",
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getConfig();
@@ -72,7 +80,7 @@ export default function RootLayout({
     ],
   };
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={`${newsreader.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -112,6 +120,8 @@ export default function RootLayout({
           <Navigation
             items={config.navigation}
             siteTitle={config.site.title}
+            nativeName={config.author.native_name}
+            logo={config.site.favicon}
           />
           <main id="main-content" className="min-h-screen pt-16 lg:pt-20">
             {children}

@@ -8,6 +8,8 @@ favicon = "/favicon.svg"
 
 [author]
 name = "Jian Tang"
+# Shown after the name in the navigation bar (delete to hide)
+native_name = "唐健"
 title = "PhD Student"
 institution = "RMIT University, Melbourne, Australia"
 email = "kt4ngw@gmail.com"

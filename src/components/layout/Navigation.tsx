@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -13,9 +14,11 @@ import { SiteConfig } from '@/lib/config';
 interface NavigationProps {
   items: SiteConfig['navigation'];
   siteTitle: string;
+  nativeName?: string;
+  logo: string;
 }
 
-export default function Navigation({ items, siteTitle }: NavigationProps) {
+export default function Navigation({ items, siteTitle, nativeName, logo }: NavigationProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
@@ -46,9 +49,15 @@ export default function Navigation({ items, siteTitle }: NavigationProps) {
               <div className="flex justify-between items-center h-16 lg:h-20">
                 <Link
                   href="/"
-                  className="text-lg lg:text-xl font-semibold tracking-tight text-primary hover:text-accent transition-colors duration-200"
+                  className="flex items-center gap-2.5 font-heading text-lg lg:text-xl font-semibold text-primary hover:text-accent transition-colors duration-200"
                 >
+                  <Image src={logo} alt="" width={32} height={32} className="h-7 w-7 lg:h-8 lg:w-8" />
                   {siteTitle}
+                  {nativeName && (
+                    <span lang="zh-CN" className="font-kai text-base lg:text-lg font-normal text-neutral-500">
+                      {nativeName}
+                    </span>
+                  )}
                 </Link>
 
                 {/* Desktop Navigation */}

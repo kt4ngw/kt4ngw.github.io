@@ -74,9 +74,11 @@
   --color-error: var(--error);
   --color-info: var(--info);
   
-  /* Typography: the platform's own UI font, so nothing is downloaded */
+  /* Typography: body text uses the platform's own UI font; only the heading serif is downloaded (24 KB) */
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --font-heading: var(--font-newsreader), Georgia, 'Songti SC', serif;
+  --font-kai: 'Kaiti SC', STKaiti, KaiTi, 'Songti SC', serif;
 
   /* Font sizes */
   --font-size-xs: 0.75rem;
@@ -399,4 +401,11 @@ body {
     animation: none;
     transition: none;
   }
+}
+
+/* Name and section titles in the heading serif. Kept outside @layer so the spacing also wins over tracking-tight. */
+h1,
+h2 {
+  @apply font-heading;
+  letter-spacing: -0.01em;
 }
