@@ -10,7 +10,7 @@ export const venueMap: Record<string, string> = {
   'Proc. ACM MobiCom': 'ACM International Conference on Mobile Computing and Networking',
 };
 
-// Short venue names for the homepage badges and the publications page citations (e.g. "TMC 2026").
+// Short venue names, shown in bold after the full name, e.g. "IEEE Transactions on Mobile Computing (TMC)".
 export const venueShort: Record<string, string> = {
   'IEEE Trans. Mobile Comput.': 'TMC',
   'IEEE Trans. Pattern Anal. Mach. Intell.': 'TPAMI',

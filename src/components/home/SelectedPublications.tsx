@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Code, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Publication } from '@/types/publication';
 import { venueMap, venueShort } from '@/lib/venueMap';
@@ -11,10 +10,6 @@ interface SelectedPublicationsProps {
     title?: string;
     figures?: boolean;
 }
-
-// Outlined pill buttons for the paper links.
-const pillClass =
-    'inline-flex items-center gap-1 rounded-full border border-neutral-200 px-2.5 py-0.5 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5';
 
 // Title, authors and venue on a line each, with the paper figure on the left unless `figures` is false.
 export default function SelectedPublications({ publications, title = 'Selected Publications', figures = true }: SelectedPublicationsProps) {
@@ -35,8 +30,7 @@ export default function SelectedPublications({ publications, title = 'Selected P
                 {publications.map((pub, index) => {
                     const rawVenue = pub.journal || pub.conference || '';
                     const displayVenue = venueMap[rawVenue] || rawVenue;
-                    // Gray venue badge ("TMC 2026") leading the button row.
-                    const badge = venueShort[rawVenue] ? `${venueShort[rawVenue]} ${pub.year}` : '';
+                    const shortVenue = venueShort[rawVenue];
 
                     return (
                         <li
@@ -78,28 +72,16 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                     ))}
                                 </p>
 
-                                <p className="text-[0.95rem] leading-relaxed text-neutral-600">
-                                    {displayVenue && <><span className="italic">{displayVenue}</span>, </>}
+                                <p className="text-pretty text-[0.95rem] leading-relaxed text-neutral-600">
+                                    {displayVenue && (
+                                        <>
+                                            <span className="italic">{displayVenue}</span>
+                                            {shortVenue && <> (<span className="font-semibold">{shortVenue}</span>)</>}
+                                            {', '}
+                                        </>
+                                    )}
                                     {citationDetails(pub)}.
                                 </p>
-
-                                <div className="mt-2 flex flex-wrap gap-2">
-                                    {badge && (
-                                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
-                                            {badge}
-                                        </span>
-                                    )}
-                                    {pub.url && (
-                                        <a href={pub.url} target="_blank" rel="noopener noreferrer" className={pillClass}>
-                                            <FileText className="h-3.5 w-3.5" aria-hidden="true" /> Paper
-                                        </a>
-                                    )}
-                                    {pub.code && (
-                                        <a href={pub.code} target="_blank" rel="noopener noreferrer" className={pillClass}>
-                                            <Code className="h-3.5 w-3.5" aria-hidden="true" /> Code
-                                        </a>
-                                    )}
-                                </div>
                             </div>
                         </li>
                     );
