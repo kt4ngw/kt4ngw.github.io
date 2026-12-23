@@ -16,6 +16,7 @@ interface PublicationsListProps {
     publications: Publication[];
 }
 import { venueMap, venueShort } from '@/lib/venueMap';
+import { citationDetails } from '@/lib/citation';
 
 
 interface FilterOption<T> {
@@ -68,19 +69,6 @@ function groupInfo(type: string) {
         title: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
         prefix: type.charAt(0).toUpperCase(),
     };
-}
-
-const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
-
-// IEEE-style details after the venue: "vol. 25, no. 11, pp. 20443–20460, Nov. 2026".
-function citationDetails(pub: Publication) {
-    const parts: string[] = [];
-    if (pub.volume) parts.push(`vol. ${pub.volume}`);
-    if (pub.issue) parts.push(`no. ${pub.issue}`);
-    if (pub.pages) parts.push(`pp. ${pub.pages.replace(/-+/g, '–')}`);
-    const month = pub.month && /^\d+$/.test(pub.month) ? MONTHS[Number(pub.month) - 1] : pub.month;
-    parts.push(month ? `${month} ${pub.year}` : String(pub.year));
-    return parts.join(', ');
 }
 
 // Search and filters only earn their space on a long list.
@@ -242,8 +230,6 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                 {group.items.map((pub) => {
                                     const rawVenue = pub.journal || pub.conference || '';
                                     const displayVenue = venueMap[rawVenue] || rawVenue;
-                                    // Same amber badge as the homepage ("TMC 2026").
-                                    const badge = venueShort[rawVenue] ? `${venueShort[rawVenue]} ${pub.year}` : '';
                                     const abstractOpen = expandedAbstractId === pub.id;
                                     const bibtexOpen = expandedBibtexId === pub.id;
 
@@ -254,7 +240,7 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                             </span>
 
                                             <div>
-                                                {/* One IEEE-style citation paragraph per paper, with a venue badge and small links on the line below. */}
+                                                {/* One IEEE-style citation paragraph per paper, with small links on the line below. */}
                                                 <p className="text-pretty text-[0.95rem] leading-relaxed text-neutral-600">
                                                     {pub.authors.map((author, idx) => (
                                                         <span key={idx}>
@@ -272,48 +258,46 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                                         </span>
                                                     ))}
                                                     <span className="text-primary">“{pub.title},”</span>{' '}
-                                                    {displayVenue && <><span className="italic">{displayVenue}</span>{', '}</>}
+                                                    {displayVenue && (
+                                                        <>
+                                                            <span className="italic">{displayVenue}</span>
+                                                            {venueShort[rawVenue] && <> (<span className="font-semibold">{venueShort[rawVenue]}</span>)</>}
+                                                            {', '}
+                                                        </>
+                                                    )}
                                                     {citationDetails(pub)}.
                                                 </p>
 
-                                                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-                                                    {badge && (
-                                                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-highlight/10 px-2.5 py-0.5 text-xs font-semibold text-highlight">
-                                                            {badge}
-                                                        </span>
+                                                <div className="mt-1 flex flex-wrap gap-x-4 text-[0.8125rem]">
+                                                    {pub.url && (
+                                                        <a href={pub.url} target="_blank" rel="noopener noreferrer" className={linkClass()}><FileText className="h-3 w-3" aria-hidden="true" />Paper</a>
                                                     )}
-                                                    {/* Grouped so that on a phone the links wrap together under the badge. */}
-                                                    <div className="flex flex-wrap gap-x-4 text-[0.8125rem]">
-                                                        {pub.url && (
-                                                            <a href={pub.url} target="_blank" rel="noopener noreferrer" className={linkClass()}><FileText className="h-3 w-3" aria-hidden="true" />Paper</a>
-                                                        )}
-                                                        {pub.doi && (
-                                                            <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className={linkClass()}>DOI</a>
-                                                        )}
-                                                        {pub.code && (
-                                                            <a href={pub.code} target="_blank" rel="noopener noreferrer" className={linkClass()}><Code className="h-3 w-3" aria-hidden="true" />Code</a>
-                                                        )}
-                                                        {pub.abstract && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setExpandedAbstractId(abstractOpen ? null : pub.id)}
-                                                                aria-expanded={abstractOpen}
-                                                                className={linkClass(abstractOpen)}
-                                                            >
-                                                                <BookOpen className="h-3 w-3" aria-hidden="true" />Abstract
-                                                            </button>
-                                                        )}
-                                                        {pub.bibtex && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setExpandedBibtexId(bibtexOpen ? null : pub.id)}
-                                                                aria-expanded={bibtexOpen}
-                                                                className={linkClass(bibtexOpen)}
-                                                            >
-                                                                <Quote className="h-3 w-3" aria-hidden="true" />BibTeX
-                                                            </button>
-                                                        )}
-                                                    </div>
+                                                    {pub.doi && (
+                                                        <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className={linkClass()}>DOI</a>
+                                                    )}
+                                                    {pub.code && (
+                                                        <a href={pub.code} target="_blank" rel="noopener noreferrer" className={linkClass()}><Code className="h-3 w-3" aria-hidden="true" />Code</a>
+                                                    )}
+                                                    {pub.abstract && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setExpandedAbstractId(abstractOpen ? null : pub.id)}
+                                                            aria-expanded={abstractOpen}
+                                                            className={linkClass(abstractOpen)}
+                                                        >
+                                                            <BookOpen className="h-3 w-3" aria-hidden="true" />Abstract
+                                                        </button>
+                                                    )}
+                                                    {pub.bibtex && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setExpandedBibtexId(bibtexOpen ? null : pub.id)}
+                                                            aria-expanded={bibtexOpen}
+                                                            className={linkClass(bibtexOpen)}
+                                                        >
+                                                            <Quote className="h-3 w-3" aria-hidden="true" />BibTeX
+                                                        </button>
+                                                    )}
                                                 </div>
 
                                                 <AnimatePresence>

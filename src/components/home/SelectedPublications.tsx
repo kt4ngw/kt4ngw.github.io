@@ -4,6 +4,7 @@ import { Code, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Publication } from '@/types/publication';
 import { venueMap, venueShort } from '@/lib/venueMap';
+import { citationDetails } from '@/lib/citation';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
@@ -15,7 +16,7 @@ interface SelectedPublicationsProps {
 const pillClass =
     'inline-flex items-center gap-1 rounded-full border border-neutral-200 px-2.5 py-0.5 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5';
 
-// Entries use the Publications page's citation style, with the paper figure on the left unless `figures` is false.
+// Title, authors and venue on a line each, with the paper figure on the left unless `figures` is false.
 export default function SelectedPublications({ publications, title = 'Selected Publications', figures = true }: SelectedPublicationsProps) {
     return (
         <section className="card fade-in-up" style={{ animationDelay: '0.4s' }}>
@@ -34,7 +35,7 @@ export default function SelectedPublications({ publications, title = 'Selected P
                 {publications.map((pub, index) => {
                     const rawVenue = pub.journal || pub.conference || '';
                     const displayVenue = venueMap[rawVenue] || rawVenue;
-                    // Amber venue badge ("TMC 2026") leading the button row; it stands in for the venue and year.
+                    // Gray venue badge ("TMC 2026") leading the button row.
                     const badge = venueShort[rawVenue] ? `${venueShort[rawVenue]} ${pub.year}` : '';
 
                     return (
@@ -56,7 +57,6 @@ export default function SelectedPublications({ publications, title = 'Selected P
                             )}
 
                             <div>
-                                {/* Title first, then the authors; the badge below stands in for venue and year. */}
                                 <h3 className="text-[0.95rem] font-medium leading-relaxed text-primary">
                                     {pub.title}
                                 </h3>
@@ -76,18 +76,16 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                             {idx < pub.authors.length - 1 && ', '}
                                         </span>
                                     ))}
-                                    {!badge && (
-                                        <>
-                                            {'. '}
-                                            {displayVenue && <><span className="italic">{displayVenue}</span>, </>}
-                                            {pub.year}.
-                                        </>
-                                    )}
+                                </p>
+
+                                <p className="text-[0.95rem] leading-relaxed text-neutral-600">
+                                    {displayVenue && <><span className="italic">{displayVenue}</span>, </>}
+                                    {citationDetails(pub)}.
                                 </p>
 
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     {badge && (
-                                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-highlight/10 px-2.5 py-0.5 text-xs font-semibold text-highlight">
+                                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
                                             {badge}
                                         </span>
                                     )}
