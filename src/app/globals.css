@@ -6,8 +6,9 @@
 /* Default to light theme colors - no system preference detection */
 :root,
 .light {
-  /* Light theme colors: a soft gray page with white cards on top */
-  --background: #f4f6f9;
+  /* Light theme colors: a warm ivory page with white cards on top; --grid is the faint corner grid */
+  --background: #f8f5ee;
+  --grid: #e9e2d2;
   --surface: #ffffff;
   --foreground: #111827;
   
@@ -23,11 +24,11 @@
   /* Muted crimson for the site owner's name in author lists. */
   --self: #9f1239;
   
-  /* Neutral colors (warm-free gray) */
-  --neutral-50: #f9fafb;
-  --neutral-100: #f3f4f6;
-  --neutral-200: #e5e7eb;
-  --neutral-300: #d1d5db;
+  /* Neutral colors: the light shades (borders, fills) are warm to match the page; text grays stay neutral */
+  --neutral-50: #faf8f4;
+  --neutral-100: #f3f0e9;
+  --neutral-200: #e8e4da;
+  --neutral-300: #d6d1c5;
   --neutral-400: #9ca3af;
   --neutral-500: #6b7280;
   --neutral-600: #4b5563;
@@ -78,7 +79,6 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
   --font-heading: var(--font-newsreader), Georgia, 'Songti SC', serif;
-  --font-kai: 'Kaiti SC', STKaiti, KaiTi, 'Songti SC', serif;
 
   /* Font sizes */
   --font-size-xs: 0.75rem;
@@ -124,6 +124,7 @@
 /* Dark mode styles */
 .dark {
   --background: #0b0d12;
+  --grid: #1a1e27;
   --surface: #15181b;
   --foreground: #e5e7eb;
   
@@ -162,6 +163,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Faint grid in two corners of the window only (top right and bottom left), fading out toward the middle. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 3rem 3rem;
+  mask-image:
+    radial-gradient(circle at 100% 0, #000, transparent min(34rem, 60vw)),
+    radial-gradient(circle at 0 100%, #000, transparent min(34rem, 60vw));
+}
+
 /* Scale the full rem-based layout gradually on ultra-wide displays.
    1920px stays unchanged; larger displays are capped at an 18px root size. */
 @media (min-width: 1920px) {
@@ -170,7 +186,7 @@ body {
   }
 }
 
-/* Content card: homepage sections (and the desktop sidebar) sit on white panels over the gray page. */
+/* Content card: homepage sections (and the desktop sidebar) sit on white panels over the ivory page. */
 .card {
   background: var(--surface);
   border: 1px solid var(--neutral-200);
