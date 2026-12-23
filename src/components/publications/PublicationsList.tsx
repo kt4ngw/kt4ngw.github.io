@@ -94,16 +94,21 @@ export default function PublicationsList({ config, publications }: PublicationsL
     }, [publications]);
 
     const filteredPublications = useMemo(() => {
+        // Each word typed must appear in the title, authors, venue (full or short name) or year, so "tmc 2027" works.
+        const words = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
         return publications.filter(pub => {
             const rawVenue = pub.journal || pub.conference || '';
-            const displayVenue = venueMap[rawVenue] || rawVenue;
+            const searchText = [
+                pub.title,
+                ...pub.authors.map((author) => author.name),
+                rawVenue,
+                venueMap[rawVenue],
+                venueShort[rawVenue],
+                pub.year,
+            ].join(' ').toLowerCase();
 
-            const matchesSearch =
-                pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                rawVenue.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                displayVenue.toLowerCase().includes(searchQuery.toLowerCase());
-
+            const matchesSearch = words.every((word) => searchText.includes(word));
             const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
             const matchesType = selectedType === 'all' || pub.type === selectedType;
 
