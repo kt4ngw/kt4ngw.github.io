@@ -6,9 +6,9 @@
 /* Default to light theme colors - no system preference detection */
 :root,
 .light {
-  /* Light theme colors: a warm ivory page with white cards on top; --grid is the faint corner grid */
-  --background: #f8f5ee;
-  --grid: #e9e2d2;
+  /* Light theme colors: a pale blue-gray page with white cards on top; --grid is the faint corner grid */
+  --background: #f5f7fa;
+  --grid: #e3e8f0;
   --surface: #ffffff;
   --foreground: #111827;
   
@@ -24,11 +24,11 @@
   /* Muted crimson for the site owner's name in author lists. */
   --self: #9f1239;
   
-  /* Neutral colors: the light shades (borders, fills) are warm to match the page; text grays stay neutral */
-  --neutral-50: #faf8f4;
-  --neutral-100: #f3f0e9;
-  --neutral-200: #e8e4da;
-  --neutral-300: #d6d1c5;
+  /* Neutral colors: the light shades (borders, fills) carry the page's cool tint; text grays stay neutral */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f4f8;
+  --neutral-200: #e4e8ef;
+  --neutral-300: #cbd3df;
   --neutral-400: #9ca3af;
   --neutral-500: #6b7280;
   --neutral-600: #4b5563;
@@ -186,7 +186,7 @@ body::before {
   }
 }
 
-/* Content card: homepage sections (and the desktop sidebar) sit on white panels over the ivory page. */
+/* Content card: homepage sections (and the desktop sidebar) sit on white panels over the tinted page. */
 .card {
   background: var(--surface);
   border: 1px solid var(--neutral-200);
