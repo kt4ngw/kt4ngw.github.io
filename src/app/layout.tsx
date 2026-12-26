@@ -73,10 +73,8 @@ export default function RootLayout({
       'Large Language Models',
       'Parameter-Efficient Fine-Tuning',
       'Low-Rank Adaptation (LoRA)',
-      'Differential Privacy',
       'Federated Learning',
       'Edge Intelligence',
-      'System Security',
     ],
   };
   return (

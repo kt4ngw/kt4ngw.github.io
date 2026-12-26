@@ -17,7 +17,7 @@ Everything shown on the site lives in `content/`:
 | `publications.bib` | Publications; `selected={true}` features a paper on the homepage, `preview` names its image in `public/papers/` |
 | `services.toml`, `awards.toml` | Services and Awards pages (dated entries, like `news.toml`) |
 
-The CV page embeds `public/cv.pdf`; replace that file to update it.
+The CV page is hidden and its PDF has been removed. To bring it back, add `public/cv.pdf` and restore the CV entry in `content/config.toml`.
 
 Paper preview images are WebP. To add one (`cwebp` comes with `brew install webp`):
 

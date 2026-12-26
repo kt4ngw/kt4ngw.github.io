@@ -2,7 +2,7 @@
 title = "Jian Tang"
 # Homepage title in browser tabs and search results; `title` is shown in the navigation bar.
 home_title = "Jian Tang (唐健) | PhD Student, RMIT University"
-description = "Jian Tang is a PhD student at RMIT University researching efficient, privacy-preserving, and secure LoRA fine-tuning of large language models on heterogeneous devices."
+description = "Jian Tang is a PhD student at RMIT University working on edge AI systems, federated learning, and LoRA fine-tuning of large language models."
 url = "https://kt4ngw.github.io"
 favicon = "/favicon.svg"
 
@@ -35,7 +35,7 @@ target = "publications"
 href = "/publications"
 
 
-# CV page hidden for now; to bring it back, restore this entry:
+# CV page hidden for now; to bring it back, add public/cv.pdf and restore this entry:
 # [[navigation]]
 # title = "CV"
 # type = "page"

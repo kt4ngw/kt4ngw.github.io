@@ -3,9 +3,9 @@ title = "About"
 
 [profile]
 research_interests = [
-  "LLM Fine-Tuning (LoRA)",
-  "Resource-Constrained Devices",
-  "Privacy & Security of Fine-Tuning"
+  "Edge AI Systems",
+  "Federated Learning",
+  "Efficient LLM Fine-Tuning (LoRA)"
 ]
 
 [[sections]]
