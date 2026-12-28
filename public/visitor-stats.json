@@ -1,5 +1,5 @@
 {
-  "visitors": 146,
+  "visitors": 147,
   "countries": [
     {
       "name": "United States",
@@ -11,7 +11,7 @@
     },
     {
       "name": "Australia",
-      "value": 35
+      "value": 36
     },
     {
       "name": "China",
@@ -80,5 +80,5 @@
   ],
   "startDate": "2020-10-14",
   "endDate": "today",
-  "updatedAt": "2026-12-27T22:16:38.977Z"
+  "updatedAt": "2026-12-28T22:28:42.223Z"
 }
