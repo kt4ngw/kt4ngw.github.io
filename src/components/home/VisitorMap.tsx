@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 
 type MapPoint = [number, number, string];
 
@@ -46,7 +45,6 @@ function bubbleRadius(value: number, max: number) {
 export default function VisitorMap() {
   const [map, setMap] = useState<VisitorMapData | null>(null);
   const [stats, setStats] = useState<VisitorStats | null>(null);
-  const [activeCountry, setActiveCountry] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -129,66 +127,22 @@ export default function VisitorMap() {
         <path className="visitor-map-borders" d={map.borders} />
         {plotted.map((country) => {
           const point = country.point as MapPoint;
-          const active = activeCountry === country.name;
           return (
             <circle
               key={country.name}
-              className={`visitor-map-bubble${active ? ' is-active' : ''}`}
+              className="visitor-map-bubble"
               cx={point[0]}
               cy={point[1]}
               r={bubbleRadius(country.value, max)}
               tabIndex={0}
               role="img"
               aria-label={`${country.name}: ${country.value} visitors`}
-              onMouseEnter={() => setActiveCountry(country.name)}
-              onMouseLeave={() => setActiveCountry(null)}
-              onFocus={() => setActiveCountry(country.name)}
-              onBlur={() => setActiveCountry(null)}
             >
               <title>{`${country.name} — ${country.value}`}</title>
             </circle>
           );
         })}
       </svg>
-
-      {countries.length > 0 && (
-        <ol className="visitor-map-ranking" aria-label="Top visitor countries/regions">
-          {countries.slice(0, 10).map((country) => {
-            const active = activeCountry === country.name;
-            const share = max > 0 ? Math.max(2, Math.round((country.value / max) * 100)) : 0;
-            const code = country.point?.[2];
-            const flagSrc = code && /^[a-z]{2}$/i.test(code) ? `/flags/${code.toLowerCase()}.png` : null;
-            return (
-              <li
-                key={country.name}
-                className={`visitor-map-row${active ? ' is-active' : ''}`}
-                tabIndex={0}
-                onMouseEnter={() => setActiveCountry(country.name)}
-                onMouseLeave={() => setActiveCountry(null)}
-                onFocus={() => setActiveCountry(country.name)}
-                onBlur={() => setActiveCountry(null)}
-              >
-                <span className="visitor-map-flag" aria-hidden="true">
-                  {flagSrc && (
-                    <Image
-                      src={flagSrc}
-                      alt=""
-                      width={20}
-                      height={15}
-                      unoptimized
-                    />
-                  )}
-                </span>
-                <span className="visitor-map-country" title={country.name}>{country.name}</span>
-                <span className="visitor-map-value">{country.value.toLocaleString()}</span>
-                <span className="visitor-map-bar" aria-hidden="true">
-                  <span className="visitor-map-bar-fill" style={{ width: `${share}%` }} />
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      )}
     </div>
   );
 }
