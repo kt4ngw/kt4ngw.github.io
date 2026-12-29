@@ -55,10 +55,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
   }, [theme, mounted]);
 
-  // Prevent flash of unstyled content
-  if (!mounted) {
-    return <div style={{ visibility: 'hidden' }}>{children}</div>;
-  }
-
+  // Never hide the page while waiting: the script in the page head has already set the right colours before the first
+  // paint, and hidden content would stay blank until all scripts have loaded.
   return <>{children}</>;
 } 
