@@ -14,7 +14,7 @@ interface SelectedPublicationsProps {
 // Title, authors and venue on a line each, with the paper figure on the left unless `figures` is false.
 export default function SelectedPublications({ publications, title = 'Selected Publications', figures = true }: SelectedPublicationsProps) {
     return (
-        <section className="card fade-in-up" style={{ animationDelay: '0.4s' }}>
+        <section className="card fade-in-up">
             <div className="mb-4 flex items-baseline justify-between border-b border-neutral-200 pb-2">
                 <h2 className="text-xl font-semibold tracking-tight text-primary">{title}</h2>
                 <Link
@@ -27,7 +27,7 @@ export default function SelectedPublications({ publications, title = 'Selected P
             </div>
 
             <ol className="space-y-5">
-                {publications.map((pub, index) => {
+                {publications.map((pub) => {
                     const rawVenue = pub.journal || pub.conference || '';
                     const displayVenue = venueMap[rawVenue] || rawVenue;
                     const shortVenue = venueShort[rawVenue];
@@ -35,8 +35,7 @@ export default function SelectedPublications({ publications, title = 'Selected P
                     return (
                         <li
                             key={pub.id}
-                            style={{ animationDuration: '0.4s', animationDelay: `${0.1 * index}s` }}
-                            className={cn('fade-in-up', figures && pub.preview && 'sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4')}
+                            className={cn(figures && pub.preview && 'sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4')}
                         >
                             {figures && pub.preview && (
                                 <div className="relative mb-3 aspect-[16/9] overflow-hidden rounded-md border border-neutral-200 bg-white sm:mb-0">

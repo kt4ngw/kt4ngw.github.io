@@ -139,7 +139,7 @@ export default function PublicationsList({ config, publications }: PublicationsL
     }, [filteredPublications, types]);
 
     return (
-        <div className="fade-in-up" style={{ animationDelay: '0.4s' }}>
+        <div className="fade-in-up">
             <div className="grid-clear">
                 <div className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>

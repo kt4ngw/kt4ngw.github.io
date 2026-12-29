@@ -8,7 +8,6 @@ const sortKey = (date: string) => date.match(/^\d{4}(-\d{2})?/)?.[0] ?? '';
 export default function ListPage({ config }: { config: ListPageConfig }) {
     return (
         <div
-            style={{ animationDelay: '0.4s' }}
             className="fade-in-up max-w-3xl mx-auto"
         >
             <h1 className="text-3xl font-semibold tracking-tight text-primary mb-3">{config.title}</h1>

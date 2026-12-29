@@ -9,7 +9,6 @@ interface TextPageProps {
 export default function TextPage({ config, content }: TextPageProps) {
     return (
         <div
-            style={{ animationDelay: '0.4s' }}
             className="fade-in-up max-w-3xl mx-auto"
         >
             <h1 className="text-3xl font-semibold tracking-tight text-primary mb-3">{config.title}</h1>

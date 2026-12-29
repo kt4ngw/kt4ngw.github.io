@@ -227,18 +227,18 @@ body::before {
   }
 }
 
-/* Entrance animations run in CSS rather than JS so server-rendered content is
-   visible before hydration. `backwards` drops the keyframes once finished, so
-   hover transforms on the same element keep working. */
+/* Entrance animation: one short fade for all blocks at the same time, without delays, so the page is readable at once.
+   It runs in CSS rather than JS so server-rendered content is visible before hydration. `backwards` drops the
+   keyframes once finished, so hover transforms on the same element keep working. */
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(6px);
   }
 }
 
 .fade-in-up {
-  animation: fade-in-up 0.6s ease-out backwards;
+  animation: fade-in-up 0.25s ease-out backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
