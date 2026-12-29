@@ -12,7 +12,7 @@ const themes: { value: Theme; label: string }[] = [
 ];
 
 const buttonClass = cn(
-  'flex items-center justify-center w-9 h-9 rounded-full border border-neutral-200',
+  'flex items-center justify-center w-9 h-9 rounded-full border border-neutral-200 bg-background',
   'text-neutral-500 transition-colors hover:border-neutral-300 hover:text-primary',
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50'
 );

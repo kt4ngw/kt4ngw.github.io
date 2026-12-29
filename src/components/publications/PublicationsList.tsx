@@ -140,76 +140,78 @@ export default function PublicationsList({ config, publications }: PublicationsL
 
     return (
         <div className="fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <div className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                    <h1 className="text-3xl font-semibold tracking-tight text-primary mb-1">
-                        {config.title}
-                    </h1>
+            <div className="grid-clear">
+                <div className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                        <h1 className="text-3xl font-semibold tracking-tight text-primary mb-1">
+                            {config.title}
+                        </h1>
 
-                    {/* Description and author-mark legend on one line. */}
-                    <p className="text-sm text-neutral-500">
-                        {config.description && <span className="text-neutral-600">{config.description} </span>}
-                        († Equal contribution; * Corresponding author(s))
-                    </p>
+                        {/* Description and author-mark legend on one line. */}
+                        <p className="text-sm text-neutral-500">
+                            {config.description && <span className="text-neutral-600">{config.description} </span>}
+                            († Equal contribution; * Corresponding author(s))
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-5 self-start whitespace-nowrap text-sm font-medium">
+                        {config.scholarUrl && (
+                            <a
+                                href={config.scholarUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-accent underline-offset-2 hover:underline"
+                            >
+                                Google Scholar <span aria-hidden="true">↗</span>
+                            </a>
+                        )}
+                    </div>
                 </div>
 
-                <div className="flex items-center gap-5 self-start whitespace-nowrap text-sm font-medium">
-                    {config.scholarUrl && (
-                        <a
-                            href={config.scholarUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-accent underline-offset-2 hover:underline"
-                        >
-                            Google Scholar <span aria-hidden="true">↗</span>
-                        </a>
-                    )}
-                </div>
-            </div>
+                {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
+                {config.acknowledgement && (
+                    <p className="mb-2 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
+                )}
 
-            {/* Thanks to editors and reviewers: full width so it stays on one line on desktop. */}
-            {config.acknowledgement && (
-                <p className="mb-2 text-sm italic text-neutral-500 text-pretty">{config.acknowledgement}</p>
-            )}
+                <div className="mb-6 space-y-3">
+                    <div className="relative">
+                        <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                        <input
+                            type="text"
+                            placeholder="Search by title, author, or venue"
+                            aria-label="Search publications"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
+                        />
+                    </div>
 
-            <div className="mb-6 space-y-3">
-                <div className="relative">
-                    <MagnifyingGlassIcon className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-                    <input
-                        type="text"
-                        placeholder="Search by title, author, or venue"
-                        aria-label="Search publications"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full border-0 border-b border-neutral-200 bg-transparent py-2 pl-6 pr-2 text-sm text-primary placeholder:text-neutral-400 transition-colors focus:border-accent focus:outline-none"
-                    />
-                </div>
-
-                <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
-                    <FilterGroup
-                        label="Type"
-                        value={selectedType}
-                        onChange={setSelectedType}
-                        options={[
-                            { value: 'all', label: 'All' },
-                            ...types.map((type) => ({
-                                value: type,
-                                label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
-                            })),
-                        ]}
-                    />
-                    <FilterGroup
-                        label="Year"
-                        value={selectedYear}
-                        onChange={setSelectedYear}
-                        options={[
-                            { value: 'all', label: 'All' },
-                            ...years.map((year) => ({ value: year, label: String(year) })),
-                        ]}
-                    />
-                    <span className="ml-auto text-xs tabular-nums text-neutral-500">
-                        {filteredPublications.length} of {publications.length}
-                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-sm">
+                        <FilterGroup
+                            label="Type"
+                            value={selectedType}
+                            onChange={setSelectedType}
+                            options={[
+                                { value: 'all', label: 'All' },
+                                ...types.map((type) => ({
+                                    value: type,
+                                    label: type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' '),
+                                })),
+                            ]}
+                        />
+                        <FilterGroup
+                            label="Year"
+                            value={selectedYear}
+                            onChange={setSelectedYear}
+                            options={[
+                                { value: 'all', label: 'All' },
+                                ...years.map((year) => ({ value: year, label: String(year) })),
+                            ]}
+                        />
+                        <span className="ml-auto text-xs tabular-nums text-neutral-500">
+                            {filteredPublications.length} of {publications.length}
+                        </span>
+                    </div>
                 </div>
             </div>
 

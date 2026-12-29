@@ -6,9 +6,9 @@
 /* Default to light theme colors - no system preference detection */
 :root,
 .light {
-  /* Light theme colors: a pale blue-gray page with white cards on top; --grid is the faint corner grid */
+  /* Light theme colors: a pale blue-gray page with white cards on top; --grid is the faint background grid */
   --background: #f5f7fa;
-  --grid: #e3e8f0;
+  --grid: #cfd8e6;
   --surface: #ffffff;
   --foreground: #111827;
   
@@ -124,7 +124,7 @@
 /* Dark mode styles */
 .dark {
   --background: #0b0d12;
-  --grid: #1a1e27;
+  --grid: #252b38;
   --surface: #15181b;
   --foreground: #e5e7eb;
   
@@ -163,19 +163,45 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Faint grid in two corners of the window only (top right and bottom left), fading out toward the middle. */
+/* Faint grid behind the page: strongest in two corners of the window (top right and bottom left) and, on the two-column
+   desktop layout, lighter along the diagonal between them, so it shows in the gaps between the cards. The other two
+   corners stay empty. Horizontal lines start at 1rem so that none runs through the navigation bar's text. */
 body::before {
+  --grid-middle: 0;
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 3rem 3rem,
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 3rem 3rem;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-position: 0 1rem;
+  background-size: 3.5rem 3.5rem;
   mask-image:
     radial-gradient(circle at 100% 0, #000, transparent min(34rem, 60vw)),
-    radial-gradient(circle at 0 100%, #000, transparent min(34rem, 60vw));
+    radial-gradient(circle at 0 100%, #000, transparent min(34rem, 60vw)),
+    linear-gradient(to bottom right, transparent 10%, rgb(0 0 0 / var(--grid-middle)) 40% 60%, transparent 90%);
+}
+
+@media (min-width: 64rem) {
+  body::before {
+    --grid-middle: 0.6;
+  }
+}
+
+/* Once the content column stops growing (max-w-7xl) and is centered, move the grid with it: one line then always runs
+   down the middle of the gutter between the sidebar and the main column. Below that width it does so by itself. */
+@media (min-width: 80rem) {
+  body::before {
+    background-position-x: calc(50% + 0.25rem);
+  }
+}
+
+/* For text that sits directly on the page rather than on a card: the grid fades out around it. */
+.grid-clear {
+  background: var(--background);
+  box-shadow: 0 0 0.5em 0.5em var(--background);
 }
 
 /* Scale the full rem-based layout gradually on ultra-wide displays.
